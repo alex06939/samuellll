@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soy Samuel — Mundo Roblox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #0f172a, #1e293b, #000);
+      color: white;
+      overflow-x: hidden;
+    }
+    header, footer {
+      padding: 1em 2em;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      margin: 0 0.5em;
+      padding: 0.5em 1em;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      background: rgba(255,255,255,0.05);
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+    .main-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 2em;
+      gap: 2em;
+    }
+    .welcome {
+      flex: 1 1 300px;
+    }
+    .welcome h2 {
+      font-size: 2.5em;
+      margin-bottom: 0.5em;
+    }
+    .roblox-image {
+      flex: 1 1 300px;
+      text-align: center;
+    }
+    .roblox-image img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+    .name-badge {
+      position: fixed;
+      left: 1em;
+      bottom: 1em;
+      background: linear-gradient(to right, #ec4899, #8b5cf6);
+      padding: 0.5em 1em;
+      border-radius: 50px;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+    }
+    .modal-content {
+      background: #1e293b;
+      padding: 2em;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+    .modal.show { visibility: visible; }
+    .modal input {
+      padding: 0.5em;
+      width: calc(100% - 1em);
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 1em;
+    }
+    .modal button {
+      padding: 0.5em 1em;
+      background: linear-gradient(to right, #34d399, #06b6d4);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Soy Samuel</h1>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Juegos</a>
+      <a href="#">Tienda</a>
+      <a href="#" id="presentateBtn">Preséntate</a>
+    </nav>
+  </header>
+
+  <main class="main-section">
+    <div class="welcome">
+      <h2>Bienvenido a mi mundo</h2>
+      <p>Un lugar diseñado para niños y fans de Roblox — aventuras, trucos y diseños que cobran vida.</p>
+    </div>
+    <div class="roblox-image">
+      <img src="https://upload.wikimedia.org/wikipedia/en/1/16/Roblox_Logo_2022.png" alt="Logo Roblox" />
+      <img src="https://tr.rbxcdn.com/dfd5b6c1c259f6e2cfe667f6a6f85a2d/420/420/Hat/Png" alt="Personaje Roblox" />
+    </div>
+  </main>
+
+  <footer>
+    <small>© 2025 Samuel's Roblox Lab — Diseño inmersivo para niños</small>
+  </footer>
+
+  <div class="name-badge" id="nameBadge">¿y tú quién eres?</div>
+
+  <div class="modal" id="nameModal">
+    <div class="modal-content">
+      <h3>¡Hola! ¿Cómo te llamas?</h3>
+      <input type="text" id="visitorName" placeholder="Escribe tu nombre..." />
+      <button id="enterBtn">Entrar</button>
+    </div>
+  </div>
+
+  <script>
+    const presentateBtn = document.getElementById('presentateBtn');
+    const nameModal = document.getElementById('nameModal');
+    const enterBtn = document.getElementById('enterBtn');
+    const visitorName = document.getElementById('visitorName');
+    const nameBadge = document.getElementById('nameBadge');
+
+    presentateBtn.addEventListener('click', () => {
+      nameModal.classList.add('show');
+    });
+
+    enterBtn.addEventListener('click', () => {
+      const name = visitorName.value.trim() || 'Amigo';
+      nameBadge.textContent = `¿y tú quién eres? — ${name}`;
+      nameModal.classList.remove('show');
+    });
+
+    nameModal.addEventListener('click', (e) => {
+      if (e.target === nameModal) {
+        nameModal.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>
